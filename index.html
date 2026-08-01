@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Consensus Algorithms in Blockchain — A Comparative Explorer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+
+<body>
+
+<header class="hero">
+
+<div class="hero-content"> 
+
+<h1>
+
+Consensus Algorithms
+
+<span>in Blockchain</span>
+
+</h1>
+
+
+<p class="subtitle">
+Compare blockchain consensus algorithms, understand their mechanisms,
+trade-offs, and explore the blockchain networks built upon them.
+</p>
+
+<div class="stats">
+<div class="stat-card">
+<h2 id="algoCount">10</h2>
+<p>Consensus Algorithms</p>
+</div>
+<div class="stat-card">
+<h2 id="chainCount">23</h2>
+<p>Supported Blockchains</p>
+</div>
+<div class="stat-card">
+<h2>3</h2>
+<p>Trilemma Metrics</p>
+</div>
+<div class="stat-card">
+<h2>L1 • L2</h2>
+<p>Network Layers</p>
+</div>
+</div>
+
+</div>
+
+</header>
+
+<!-- ======================================= -->
+
+<section class="selector-section">
+
+<h2 style="margin-bottom: 25px;">
+
+Choose a Consensus Algorithm
+
+</h2>
+
+<div id="algorithmButtons" class="algorithm-buttons">
+
+</div>
+
+</section>
+
+<!-- ======================================= -->
+
+<section class="overview-grid">
+
+<div class="card overview">
+
+<div class="card-title">
+
+Algorithm Overview
+
+</div>
+
+<h2 id="algoName">
+
+Proof of Work
+
+</h2>
+
+<p id="algoDescription"></p>
+
+<div class="metrics">
+
+<div class="metric">
+
+<h4>Block Time</h4>
+
+<span id="blockTime"></span>
+
+</div>
+
+<div class="metric">
+
+<h4>TPS</h4>
+
+<span id="tps"></span>
+
+</div>
+
+</div>
+
+<div class="pros-cons" style="display:flex; gap:20px; margin-top:20px; margin-bottom: 30px;">
+    <div style="flex:1; background:rgba(255,255,255,0.02); padding:15px; border-radius:12px; border:1px solid rgba(255,255,255,0.05);">
+        <h4 style="color:#4ade80; margin-bottom:10px; display:flex; align-items:center; gap:8px;"><span style="background:rgba(74,222,128,0.2); border-radius:50%; width:20px; height:20px; display:flex; align-items:center; justify-content:center;">✓</span> Advantages</h4>
+        <ul id="algoAdvantages" style="list-style-type:none; padding:0; color:#cbd5e1;"></ul>
+    </div>
+    <div style="flex:1; background:rgba(255,255,255,0.02); padding:15px; border-radius:12px; border:1px solid rgba(255,255,255,0.05);">
+        <h4 style="color:#f87171; margin-bottom:10px; display:flex; align-items:center; gap:8px;"><span style="background:rgba(248,113,113,0.2); border-radius:50%; width:20px; height:20px; display:flex; align-items:center; justify-content:center;">✗</span> Disadvantages</h4>
+        <ul id="algoDisadvantages" style="list-style-type:none; padding:0; color:#cbd5e1;"></ul>
+    </div>
+</div>
+
+<h3>
+How It Works
+</h3>
+
+<ol id="steps">
+
+</ol>
+
+</div>
+
+<div class="card trilemma">
+
+<div class="card-title">
+
+Blockchain Trilemma
+
+</div>
+
+<div class="chart-container">
+    <canvas id="radarChart"></canvas>
+</div>
+
+<div class="bars">
+
+<div>
+
+<label>
+
+Scalability
+
+</label>
+
+<div class="progress">
+
+<div id="scaleBar"></div>
+
+</div>
+
+<span id="scaleValue"></span>
+
+</div>
+
+<div>
+
+<label>
+
+Security
+
+</label>
+
+<div class="progress">
+
+<div id="securityBar"></div>
+
+</div>
+
+<span id="securityValue"></span>
+
+</div>
+
+<div>
+
+<label>
+
+Decentralisation
+
+</label>
+
+<div class="progress">
+
+<div id="decentralBar"></div>
+
+</div>
+
+<span id="decentralValue"></span>
+
+</div>
+
+</div>
+
+<div class="attack">
+
+<h4>Security Notes</h4>
+
+<p id="attackText"></p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ======================================= -->
+
+<section>
+
+<div class="section-title">
+
+Real-World Blockchain Mapping
+
+</div>
+
+<div id="chainCountDisplay" style="font-size:15px; color:#94a3b8; margin-bottom: 20px; font-style:italic;"></div>
+
+<div id="chainCards" class="chains-grid"></div>
+
+</section>
+
+<section class="matrix-section" style="margin-top:60px;">
+    <h2 class="section-title">Compatibility Matrix</h2>
+    <p class="section-subtitle" style="color:#cbd5e1; margin-bottom:20px;">
+        Green indicates that two blockchains use the same consensus mechanism. Red indicates different consensus mechanisms.
+    </p>
+    <div class="matrix-container">
+        <table id="compatibilityMatrix"></table>
+    </div>
+</section>
+
+<section class="layer-section">
+    <h2 class="section-title">
+        Layer Classification
+    </h2>
+    <div class="layer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px;">
+        <div class="layer-card card">
+            <h3 style="color: #60a5fa; margin-bottom: 10px;">Layer 1 Networks</h3>
+            <p style="color: #cbd5e1; margin-bottom: 15px;">
+                Layer 1 blockchains are independent networks that maintain their own consensus, validate transactions, and produce blocks without relying on another blockchain.
+            </p>
+            <div id="layer1Chains" style="color: #fff; margin-left: 20px;"></div>
+        </div>
+        <div class="layer-card card">
+            <h3 style="color: #60a5fa; margin-bottom: 10px;">Layer 2 Networks</h3>
+            <p style="color: #cbd5e1; margin-bottom: 15px;">
+                Layer 2 networks are built on top of Layer 1 blockchains to increase scalability and reduce transaction costs while inheriting Layer 1 security.
+            </p>
+            <div id="layer2Chains"></div>
+        </div>
+    </div>
+</section>
+
+<section class="language-section" style="margin-top: 40px;">
+    <h2 class="section-title">
+        Smart Contract Language Reference
+    </h2>
+    <div class="matrix-container" style="background:#111827; padding:20px; border-radius:18px; border:1px solid rgba(255,255,255,.08); box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+        <table id="languageTable" style="width:100%; border-collapse:separate; border-spacing:4px; min-width:600px;">
+            <thead>
+                <tr>
+                    <th style="background:#1e293b; color:#60a5fa; padding:14px; text-align:left; border-radius:8px; font-weight:600;">Blockchain</th>
+                    <th style="background:#1e293b; color:#a78bfa; padding:14px; text-align:left; border-radius:8px; font-weight:600;">Consensus</th>
+                    <th style="background:#1e293b; color:#34d399; padding:14px; text-align:left; border-radius:8px; font-weight:600;">Smart Contract Language</th>
+                </tr>
+            </thead>
+            <tbody id="languageTableBody">
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ======================================= -->
+<footer>
+
+    <h3>References</h3>
+
+    <ul class="references">
+
+        <li>
+            <a href="https://www.dydx.xyz/crypto-learning/consensus-algorithms" target="_blank">
+                dYdX Learning – Consensus Algorithms
+            </a>
+        </li>
+
+        <li>
+            <a href="https://ieeexplore.ieee.org/document/9845078" target="_blank">
+                IEEE Xplore – Consensus Algorithms in Blockchain Technology
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.geeksforgeeks.org/compiler-design/consensus-algorithms-in-blockchain/" target="_blank">
+                GeeksforGeeks – Consensus Algorithms in Blockchain
+            </a>
+        </li>
+
+        <li>
+            <a href="https://www.investopedia.com/terms/c/consensus-mechanism-cryptocurrency.asp" target="_blank">
+                Investopedia – Consensus Mechanisms
+            </a>
+        </li>
+
+        <li>
+            <a href="https://ethereum.org/developers/docs/consensus-mechanisms/" target="_blank">
+                Ethereum Documentation – Consensus Mechanisms
+            </a>
+        </li>
+
+        <li>
+            <a href="https://medium.com/@theblockchains/list-of-10-types-of-consensus-mechanism-with-examples-bf65bd752967" target="_blank">
+                Medium – Types of Consensus Mechanisms
+            </a>
+        </li>
+
+    </ul>
+
+    Designed for Educational Purposes<br>
+    <span style="color:#60a5fa; font-size:14px;">Interactive Dashboard using HTML • CSS • JavaScript • Chart.js</span>
+
+
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
